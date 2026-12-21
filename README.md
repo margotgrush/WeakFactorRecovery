@@ -71,17 +71,18 @@ source("report_simulations.R")
 
 ## Key methods implemented
 
-- Bayesian Gaussian factor analysis under the exchangeable shrinkage process (ESP) prior, with global, factor-specific and local loading shrinkage.
-- Partially collapsed Gibbs sampling, integrating out the factor-specific variance and inclusion probability when updating factor activation indicators.
-- Closed form conditional activation odds based on standardized loading energy and numerical computation of activation thresholds.
-- Posterior inference on the number of active factors, matching of estimated and true loading vectors, and assessment of weak factor recovery.
+- Bayesian sparse factor analysis under the exchangeable shrinkage process (ESP) prior with a three-level shrinkage hierarchy.
+- Partially collapsed Gibbs sampling for posterior inference and automatic factor selection.
+- Evaluation of conditional factor activation probabilities and numerical computation of activation thresholds based on standardized loading energy.
+- Assessment of weak factor recovery across different signal strengths, sparsity levels, data dimensions and truncation levels.
 - MCMC convergence diagnostics based on R-hat and effective sample sizes.
 
+  
 ## Simulation design and data requirements
 
 The simulation study investigates the effects of signal strength, sparsity, ambient dimension and truncation level on weak factor recovery. Each configuration uses 20 independently generated datasets with 200 observations. The four simulation sweeps share a common baseline configuration.
 
-All simulated data are generated within `run_simulations.R`; no external datasets are required.
+All simulated data are generated within `run_simulations.R`, no external datasets are required.
 
 The sampler in `esp_factor_mcmc.R` can also be used independently with a numeric data matrix `Y` (observations in rows and variables in columns) and a truncation level `H` between 1 and `min(nrow(Y), ncol(Y))`.
 
